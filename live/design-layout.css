@@ -1,0 +1,122 @@
+/* Geometry and colors from the authored workspace shell in style.css. */
+:root {--rail:212px;--line:#dddfd6;--ink:#242622;--quiet:#73796c;--tint:#f2f3ee;--secondary-ink:#676d63;--selected:#e2e5da}
+body {background:#fbfbf9;color:var(--ink);line-height:1.5}
+.studio-header {height:64px;padding:0 4.2%;background:#fbfbf9;font-size:12px;justify-content:flex-start}
+#crumb {font-size:12px;color:#383c34}
+.studio-header .avatar {color:#48533d;flex:none}
+#app {max-width:1560px;padding:38px 4.2%}
+.studio-view h1 {font-size:clamp(30px,3.6vw,50px);line-height:1.2;font-weight:700;letter-spacing:-.065em}
+.studio-view .title {justify-content:space-between}
+.studio-view .title .primary {background:#242822;border-color:#242822}
+.studio-view .desk-columns:where(:not(.chat-collapsed,.source-ide-layout)) {grid-template-columns:minmax(0,1fr) minmax(235px,30%);gap:16px}
+.studio-view .desk-columns:where(:not(.source-ide-layout))>.screen-chat {
+  background:#fff;border:1px solid #dedede;border-radius:12px;
+  height:var(--chat-space,calc(100dvh - 92px));min-height:min(360px,55dvh);max-height:calc(100dvh - 80px);margin:0;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto
+}
+.studio-view .screen-chat {color:#252525}
+.screen-chat .screen-chat-head h2 {font-size:16px;margin-bottom:2px}
+.screen-chat .screen-chat-tools {align-items:center;border-color:#e8e8e8}
+.screen-chat .screen-chat-tools summary,.screen-chat .screen-chat-tools>button {background:#fff;border:1px solid #e2e2e2;color:#333}
+.screen-chat .screen-chat-thread {max-height:none;scrollbar-width:thin}
+.screen-chat .screen-chat-bubble {color:#252525;background:white;border:0;padding:5px 0;max-width:100%}
+.screen-chat .from-user .screen-chat-bubble {background:#f4f4f4;border-radius:12px;padding:8px 11px}
+.screen-chat .screen-chat-compose {background:white;border:1px solid #d6d6d6;box-shadow:none;border-radius:14px}
+.screen-chat .screen-chat-compose textarea {min-height:64px;max-height:min(180px,24dvh);color:#252525;background:white;resize:none}
+.screen-chat .screen-chat-footer {justify-content:flex-end}
+.screen-chat .screen-chat-footer .primary {background:#282828;color:white;border:0}
+.screen-chat .screen-chat-turn small,.screen-chat .screen-chat-head small,.screen-chat .screen-chat-empty {color:#666}
+.project-detail {
+  --agent-panel:#f2f5ed;--agent-text:#242622;--agent-muted:#63715e;--agent-line:#dce1d6;
+  --agent-message:white;--agent-input:white;--agent-input-text:#242622;--agent-input-line:#dcded8;
+  --agent-action:white;--agent-action-text:#242622;--agent-selected:#e2e5da;--agent-link:#31553c;
+}
+.project-detail .desk-columns .screen-chat {
+  background:var(--agent-panel);color:var(--agent-text);border-color:var(--agent-line)
+}
+.project-detail .screen-chat-sheet {background:var(--agent-panel)}
+.project-detail .screen-chat :is(.screen-chat-head small,.screen-chat-turn small,.screen-chat-empty,.screen-chat-status) {color:var(--agent-muted)}
+.project-detail .screen-chat .screen-chat-tools {border-color:var(--agent-line)}
+.project-detail .screen-chat :is(.screen-chat-tools summary,.screen-chat-tools>button,.screen-chat-head button,.screen-chat-turn>button,.screen-chat-footer .primary) {
+  color:var(--agent-action-text);background:var(--agent-action);border:1px solid var(--agent-input-line)
+}
+.project-detail .screen-chat .screen-chat-history {background:var(--agent-input);color:var(--agent-input-text);border-color:var(--agent-line)}
+.project-detail .screen-chat-history>button {background:transparent;color:inherit}
+.project-detail .screen-chat-history>button[aria-current=true] {background:var(--agent-selected)}
+.project-detail .screen-chat-history p {color:var(--agent-muted)}
+.project-detail .screen-chat .screen-chat-bubble {color:var(--agent-text);background:var(--agent-message);border-radius:9px;padding:8px 10px}
+.project-detail .screen-chat-bubble a {color:var(--agent-link)}
+.project-detail .screen-chat .screen-chat-compose {background:var(--agent-input);border-color:var(--agent-input-line)}
+.project-detail .screen-chat-compose textarea {color:var(--agent-input-text);background:var(--agent-input)}
+.project-detail .screen-chat-compose textarea::placeholder {color:var(--agent-muted);opacity:1}
+.project-detail .screen-chat :is(button,summary):focus-visible {outline-color:var(--agent-link)}
+.screen-chat .screen-chat-compose>textarea:focus {outline:0;box-shadow:none;border:0}
+.studio-view .toolbar.project-filter {margin:0 0 18px;padding:19px 0 0;border-block:1px solid #dddfd7;border-bottom:0;align-items:center;justify-content:space-between}
+.project-filter .filters {flex-wrap:wrap}
+.project-filter input {width:182px}
+.studio-view .project-list-actions {flex-basis:auto;margin:0;align-items:center}
+.project-list-actions details summary {font-size:12px}
+#cards {align-items:start}
+#cards .card {display:block;padding:0;background:white;border-radius:13px;border-color:#dfe2d9}
+#cards .card:hover {transform:translateY(-3px);border-color:#a5ac9c}
+#cards .art {height:clamp(134px,12vw,192px)}
+#cards .art small {color:inherit;font:10px monospace;letter-spacing:1.4px}
+#cards .art strong {max-width:96%;text-align:center;overflow-wrap:anywhere}
+#cards .art .long-name {font-size:clamp(28px,2.8vw,49px)}
+#cards .row h3 {overflow-wrap:anywhere;min-width:0}
+#cards .row .pill {flex:none}
+#cards .info p,#cards .meta,.work-row small {overflow-wrap:anywhere}
+.node h2 {font-size:22px}
+.host-grid .panel {display:block;margin:0}
+.host-container>.host-log-reader {grid-column:1/-1;min-width:0}
+.host-log-reader .log-lines {max-height:45dvh}
+.host-log-reader .monitor-heading h2 {font-size:15px}
+.resource {min-width:0;flex-wrap:wrap}
+.resource code {overflow-wrap:anywhere}
+.work-table>p {padding:12px}
+@media(min-width:761px) {
+  #studio-nav {padding:27px 15px}
+  .nav-brand {padding:0 10px}
+  #studio-nav .brand {font-size:25px;letter-spacing:-1.6px;padding:0;color:#242622}
+  #studio-nav .brand i {background:repeating-linear-gradient(135deg,#262c20 0 4px,transparent 4px 6px)}
+  #studio-nav .nav-scroll small {margin:36px 13px 7px;font-size:11.6px;color:#767b70}
+  #studio-nav .nav-scroll>a {margin:0;padding:9px 13px;gap:10px;min-height:0;font-size:14px;color:#242622;font-weight:400;line-height:1.5}
+  #studio-nav footer {margin:0;padding:17px 4px 0}
+  #studio-nav .account-nav {padding:7px 4px}
+}
+@media(min-width:761px) and (max-width:850px){:root {--rail:155px}#studio-nav{padding-inline:8px}}
+@media(max-width:760px){
+  #app {padding:20px 16px}
+  .studio-header {height:52px;padding:0 12px}
+  .studio-header .avatar {width:27px;height:27px}
+  .studio-view .title {gap:10px}
+  .project-filter input {width:min(100%,230px)}
+  .work-row {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto}
+  .work-row .enter {display:none}
+  .studio-view .project-list-actions {margin-left:auto}
+}
+body[data-page=project] #app {max-width:none;padding:20px clamp(12px,2vw,32px)}
+@media(min-width:1031px){
+  body[data-page=project]:has(.source-ide-layout)>main {display:flex;flex-direction:column;height:100dvh}
+  body[data-page=project]:has(.source-ide-layout) .studio-header {flex:none}
+  body[data-page=project]:has(.source-ide-layout) #app {width:100%;min-height:0;flex:1;margin:0;display:flex;flex-direction:column}
+  body[data-page=project]:has(.source-ide-layout) .project-detail {flex:1;min-height:0;display:flex;flex-direction:column}
+  .project-detail>.desk-columns.source-ide-layout {flex:1;min-height:min(380px,55dvh);margin:0}
+}
+
+@media(min-width:761px){
+  body.nav-collapsed>#studio-nav {display:none}
+  body.nav-collapsed>main {margin-left:0}
+}
+.project-detail:fullscreen,.project-detail.project-expanded {
+  box-sizing:border-box;width:100%;height:100dvh;max-width:none;overflow:auto;overscroll-behavior:contain;
+  background:#fff;padding:clamp(8px,1.5vw,24px);display:flex;flex-direction:column;
+}
+.project-detail.project-expanded {position:fixed;inset:0;z-index:20}
+body:has(.project-detail.project-expanded){overflow:hidden}
+.project-detail:is(:fullscreen,.project-expanded)>.project-heading,
+.project-detail:is(:fullscreen,.project-expanded)>.project-strip {display:none}
+.project-detail:is(:fullscreen,.project-expanded)>.project-tabbar {flex:none}
+@media(min-width:1031px){
+  .project-detail:is(:fullscreen,.project-expanded)>.source-ide-layout {flex:1;min-height:0}
+}

@@ -1,0 +1,33 @@
+.project-group-dialog{width:min(660px,calc(100vw - 24px));padding:clamp(14px,3vw,24px)}
+.ops-dialog .workspace-member-rows{display:grid;gap:14px;min-width:0}
+.ops-dialog .workspace-member-rows>fieldset{padding:8px 12px 12px;border:1px solid #d6ddd1;border-radius:9px}
+.ops-dialog .workspace-member-rows legend{padding:0 4px;font-weight:650}
+.project-group-dialog .group-definition,.project-group-dialog .group-member-rows{display:grid;gap:12px;min-width:0}
+.project-group-dialog .group-member-row{min-width:0;margin:0;padding:8px 12px 12px;border:1px solid #d6ddd1;border-radius:9px}
+.project-group-dialog .group-member-row legend{max-width:100%;padding:0 4px;font-size:.9rem;font-weight:650;overflow-wrap:anywhere}
+.project-group-dialog .group-member-row small{color:#606e5e;overflow-wrap:anywhere}
+.project-group-dialog .group-member-row>button{justify-self:end}
+.project-group-dialog .group-member-fields,.project-group-dialog .group-member-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.project-group-dialog .group-member-add{grid-template-columns:minmax(120px,1fr) auto auto;align-items:end}
+.project-group-dialog .group-member-fields[hidden],.project-group-dialog [hidden]{display:none}
+.project-group-dialog .group-form-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.project-group-dialog .group-form-actions>button:first-child:not([hidden]){margin-right:auto}
+.project-group-dialog .group-definition label{min-width:0}
+.project-group-dialog input,.project-group-dialog select{width:100%;min-width:0}
+.project-group-dialog [role=status]{font-size:.86rem;color:#52624c;overflow-wrap:anywhere}
+.group-repo-switch{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0 3px}
+.group-repo-switch a,.group-repo-switch button{display:inline-flex;align-items:center;min-height:30px;max-width:100%;padding:4px 9px;border-radius:7px;border:1px solid #d6ddd1;background:#fff;font-size:.81rem;color:#394b35;overflow-wrap:anywhere}
+.group-repo-switch a[aria-current=page]{background:#e5ecde;color:#253824;border-color:#bfcbb7;font-weight:650}
+.group-repo-switch button{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.group-run-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.group-run-heading h3{margin:0}.group-workflow a{text-decoration:underline;text-underline-offset:3px;color:#32543b}
+.group-workflow p,.group-run-list{margin:8px 0;overflow-wrap:anywhere}
+.group-run-list{list-style:none;padding:0}
+.group-run-list li{display:grid;gap:3px;padding:10px 0;border-top:1px solid #dbe1d7;font-size:.93rem}
+.group-run-list small{color:#5b6857;font-size:.81rem}
+@media(max-width:560px){
+  .project-group-dialog .group-member-fields{grid-template-columns:1fr}
+  .project-group-dialog .group-member-add{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-group-dialog .group-member-add label{grid-column:1/-1}
+  .project-group-dialog button{white-space:normal}
+}

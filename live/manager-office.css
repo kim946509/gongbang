@@ -1,0 +1,130 @@
+.manager-office {
+  min-width: 0;
+  box-sizing: border-box;
+  --office-secondary: #4e5c52;
+  padding: clamp(12px, 2vw, 24px);
+  color: var(--ink, #242e2b);
+  font: inherit;
+}
+.manager-office-head, .manager-office-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.manager-office-head { margin-bottom: 12px; min-height: 32px; }
+.manager-office .manager-office-head h2 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+.manager-office .manager-office-floor {
+  min-height: 32px;
+  width: auto;
+  margin: 0;
+  padding: 2px 7px;
+  border: 1px solid #b8bcb0;
+  border-radius: 5px;
+  color: inherit;
+  background-color: transparent;
+  font: inherit;
+  font-size: .83rem;
+}
+.manager-office-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 336 / var(--office-height, 272);
+  overflow: hidden;
+  border-radius: 5px;
+  background: #b3c1a6;
+  isolation: isolate;
+}
+.manager-office-stage canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.manager-office-targets { position: absolute; inset: 0; pointer-events: none; }
+.manager-office .manager-office-target {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: 7.8%; height: calc(3200% / var(--office-height, 272)); min-width: 24px; min-height: 26px;
+  border: 0; margin: 0; padding: 0; border-radius: 0; box-shadow: none;
+  background: transparent; pointer-events: auto; cursor: pointer;
+}
+.manager-office .manager-office-target:hover { background: #fff5; }
+.manager-office .manager-office-nameplate {
+  position: absolute; top: 100%; left: 50%;
+  display: block; width: max-content; box-sizing: border-box;
+  font: 600 clamp(10px, .83vw, 13px)/1.25 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #273a32; background: #f8f5e4;
+  border: 1px solid #8d9b85; border-radius: 3px;
+  padding: 1px 4px; letter-spacing: -.025em;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.manager-office .manager-office-target[aria-pressed=true] .manager-office-nameplate {
+  color: #fff; background: #365e52; border-color: #254b40;
+}
+.manager-office .manager-office-target[data-role=representative] .manager-office-nameplate {
+  color: #fff1cc; background: #304455; border-color: #9a8050;
+}
+.manager-office .manager-office-chip[data-role=representative] {
+  grid-column: 1 / -1;
+  width: fit-content; gap: 8px;
+  color: #304455;
+}
+.manager-office-chip[data-role=representative] .manager-office-mark { background: #304455; border-color: #9a8050; }
+.manager-office-roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 7px;
+  padding: 10px 0;
+}
+.manager-office .manager-office-chip {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0; min-height: 32px;
+  margin: 0; padding: 3px 7px;
+  text-align: left; font: inherit; font-size: .79rem;
+  border: 1px solid transparent; border-radius: 5px;
+  color: inherit; background: transparent; box-shadow: none;
+}
+.manager-office-chip > span:nth-child(2) { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.manager-office .manager-office-chip-state { color: var(--office-secondary); font-size: .7rem; font-weight: 400; }
+.manager-office .manager-office-chip[aria-pressed="true"] { background: #89ad9b26; border-color: #89a597; }
+.manager-office .manager-office-chip:hover { background: #89ad9b20; }
+.manager-office-mark { width: 6px; height: 6px; border: 1px solid #88968b; background: #cfdbce; }
+.manager-office-chip[data-state="active"] .manager-office-mark { background: #32786e; border-color: #32786e; }
+.manager-office-chip[data-state="done"] .manager-office-mark { background: #60a074; border-color: #467b59; }
+.manager-office-chip[data-state="failed"] .manager-office-mark { background: #bd6367; border-color: #a74b51; }
+.manager-office-chip[data-state="stopped"] .manager-office-mark { background: #ba8555; border-color: #8c633e; }
+.manager-office-details { border-top: 1px solid #98a99a5c; padding-top: 12px; }
+.manager-office-detail-head { justify-content: flex-start; }
+.manager-office-detail-head strong { font-size: .92rem; }
+.manager-office-badge { font-size: .72rem; font-weight: 600; }
+.manager-office-badge[data-state="active"] { color: #35796c; }
+.manager-office-badge[data-state="failed"] { color: #a74450; }
+.manager-office .manager-office-details p {
+  font-size: .84rem;
+  line-height: 1.5;
+  margin: 6px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 9em;
+  overflow-y: auto;
+}
+.manager-office .manager-office-outcome { color: var(--office-secondary); }
+.manager-office-exchange,.manager-office-exchange>div{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.manager-office-exchange{padding:8px 0;border-bottom:1px solid #b9c8b9;font-size:12px;color:#354c3e}
+.manager-office-exchange strong{margin-right:4px}
+.manager-office-exchange button{font:inherit;color:inherit;background:none;border:0;padding:2px;text-align:start;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;cursor:pointer}
+.manager-office .manager-office-credit {
+  display: inline-block; margin-top: 6px; color: var(--office-secondary);
+  font-size: .68rem; text-underline-offset: 2px;
+}
+.manager-office :is(button, select, a):focus-visible { outline: 2px solid #417d71; outline-offset: 2px; }
+.manager-office [hidden] { display: none !important; }
+@media (max-width: 445px) {
+  .manager-office .manager-office-chip { min-height: 39px; padding-inline: 5px; }
+  .manager-office-roster { gap: 2px 5px; }
+}
+@media (max-width: 445px) {
+  .manager-office .manager-office-nameplate {
+    white-space: normal; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  }
+}

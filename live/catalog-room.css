@@ -1,0 +1,139 @@
+/* Personal workspace: local history, conversation, optional document or browser. */
+.personal-room.chat-shell {
+  display: grid;
+  grid-template: minmax(0, 1fr) / var(--rail-width) minmax(0, 1fr);
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  overflow: hidden; background: #fff;
+}
+.personal-room.with-document {
+  grid-template-columns: var(--rail-width) minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.personal-room .personal-rail {grid-column: 1; grid-row: 1 / -1; overflow: hidden}
+.personal-room .rail-toggle {
+  display: flex; align-items: center; padding: 8px; min-height: 34px; gap: 9px;
+  border: 0; border-radius: 8px; background: transparent; white-space: nowrap;
+}
+.personal-room .rail-toggle svg {width: 18px; height: 18px; flex: none}
+.personal-room .chat-body {grid-column: 2; grid-row: 1; overflow: hidden}
+.personal-room .chat-top {min-height: 56px; height: auto; flex: none; border-bottom: 1px solid #eceee8}
+.personal-room .chat-top button {margin-left: auto; font-size: 13px; white-space: nowrap}
+.personal-room .room-input {position: relative}
+.personal-room .room-input-tools {justify-content: flex-start}
+.personal-room .room-input-tools .room-send {margin-left: auto}
+.personal-room .room-input-tools > .room-action {border: 0; background: none}
+.personal-room .room-input-tools .room-mode {color: #72786d; overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.personal-room .compose-menu {min-width: min(230px,90%); max-width: calc(100% - 20px); z-index: 4}
+.personal-room .compose-menu:not([hidden]) {display: grid; gap: 6px}
+.personal-room .compose-menu .room-role {display: grid; margin: 0; max-width: 100%; gap: 5px}
+.personal-room .room-role select {width: 100%; max-width: 100%; padding-left: 8px; border: 1px solid #d8ddd3}
+.personal-room .room-document[open] {
+  position: static; grid-column: 3; grid-row: 1; height: 100%; width: 100%;
+  min-width: 0; min-height: 0; max-height: none; margin: 0; border-radius: 0;
+}
+.personal-room .artifact-tabs {display: flex; gap: 6px; margin: 0}
+.personal-room .artifact-tabs button[aria-pressed=true] {background: #e4eadf; color: #253824}
+.personal-room .document-fields textarea {height: 54dvh; min-height: 100px}
+.personal-room .document-fields iframe {width: 100%; min-width: 0; border: 1px solid #d8ded1}
+.personal-room [hidden], .live-catalog [hidden] {display: none !important}
+.live-catalog {min-width: 0}
+.live-catalog .title {display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px}
+.live-catalog .title h1 {margin: 0}
+.live-catalog .title p {margin: 6px 0 0; color: #626d5e; font-size: 14px}
+.live-catalog .toolbar {display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin: 20px 0 12px}
+.live-catalog .toolbar label:has(input[type=search]) {flex: 1 1 140px}
+.live-catalog .toolbar label, .live-catalog .toolbar input, .live-catalog .toolbar select {min-width: 0; max-width: 100%}
+.live-catalog .filters {display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0}
+.live-catalog .filters button[aria-pressed=true] {background: #293b29; color: #fff; border-color: #293b29}
+.live-catalog .tool-results {margin-top: 12px}
+.live-catalog .tool-results > h3 {margin: 0 0 12px}
+.live-catalog .catalog-grid {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 10px}
+.live-catalog .catalog-grid > article {min-width: 0; overflow-wrap: anywhere}
+.live-catalog .catalog-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 6px}
+.live-catalog #account-profile label {display: grid; gap: 6px}
+.live-catalog [role=status]:empty {display: none}
+@media (max-width: 760px) {
+  .personal-room.chat-shell {--rail-width: clamp(108px,24vw,160px)}
+  .personal-room.chat-shell.rail-folded {--rail-width: 40px}
+  .personal-room.with-document {
+    grid-template-columns: var(--rail-width) minmax(0,1fr);
+    grid-template-rows: minmax(0,1fr) minmax(0,42%);
+  }
+  .personal-room .room-document[open] {grid-column: 2; grid-row: 2; border-left: 0; border-top: 1px solid #d8ded1}
+  .personal-room .document-fields textarea {height: 18dvh}
+  .personal-room .room-compose {padding-inline: 10px}
+  .personal-room .chat-top {padding: 0 10px; gap: 6px}
+  .personal-room .room-turns {padding: 10px}
+  .live-catalog .actions {flex-wrap: wrap}
+  .live-catalog .section-title {align-items: flex-start; gap: 6px; flex-wrap: wrap}
+}
+.catalog-candidates .candidate-head {display:flex; align-items:center; justify-content:space-between}
+.catalog-candidates .candidate-head h3 {margin:0}
+.catalog-candidates details {margin:10px 0 15px}
+.catalog-candidates details input {width:min(100%,280px);margin:8px 6px 4px 0}
+.catalog-candidates .catalog-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px}
+.catalog-candidates [role=status]:empty {display:none}
+
+.personal-room.chat-shell:not(.rail-folded) {--rail-width:clamp(190px,18vw,255px)}
+#personal-history-list {flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.room-history-row {position:relative;margin:0 0 2px}
+#personal-history-list .room-history-row>a {padding:8px 36px 8px 9px;line-height:22px}
+.room-history-row summary {position:absolute;right:2px;top:3px;display:grid;place-items:center;width:32px;height:32px;list-style:none;cursor:pointer;border-radius:7px;line-height:1;font-size:20px;color:#5b6355}
+.room-history-row summary::-webkit-details-marker {display:none}
+.room-history-row summary:hover,.room-history-row details[open] summary {background:#dfe5d9}
+.room-history-actions {display:flex;gap:4px;align-items:center;padding:4px 6px 7px}
+.room-history-actions button {padding:5px 9px;font-size:12px}
+.room-history-actions button:last-child {color:#963c37}
+.room-chat-dialog {width:min(370px,calc(100vw - 32px));background:#fff;color:#242622}
+.room-chat-dialog form {display:grid;gap:12px}
+.room-chat-dialog :is(h2,p,label,.actions) {margin:0}
+.room-chat-dialog [role=alert]:empty {display:none}
+.room-chat-dialog [role=alert] {color:#963c37}
+.room-chat-dialog .room-delete {background:#963c37;color:white;border-color:#963c37}
+.room-typing .typing-dots {display:inline-flex;align-items:center;gap:5px;background:#eff2eb;border-radius:15px 15px 15px 4px;padding:13px 16px}
+.typing-dots i {width:6px;height:6px;border-radius:50%;background:#687663;animation:room-thinking 1.2s ease-in-out infinite}
+.typing-dots i:nth-child(2) {animation-delay:140ms}
+.typing-dots i:nth-child(3) {animation-delay:280ms}
+@keyframes room-thinking {0%,65%,100%{transform:translateY(0);opacity:.5}32%{transform:translateY(-3px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.typing-dots i{animation:none}}
+.room-turns {grid-template-columns:minmax(0,1fr)}
+.reply-markdown {min-width:0;max-width:100%;white-space:normal}
+.reply-markdown :is(p,li) {color:inherit}
+.reply-markdown > :first-child {margin-top:0}
+.reply-markdown > :last-child {margin-bottom:0}
+.reply-markdown pre {overflow:auto;max-width:100%;white-space:pre;overflow-wrap:normal}
+.reply-markdown .reply-table {max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;margin:10px 0;border:1px solid #cfd7ca;border-radius:8px}
+.reply-table table {width:100%;border-spacing:0;font:inherit;text-align:start}
+.reply-table :is(th,td) {min-width:8em;padding:9px 12px;border-bottom:1px solid #dce2d7;vertical-align:top;line-height:1.6}
+.reply-table th {background:#edf1e9;color:#253321;font-weight:650}
+.reply-table tbody tr:last-child td {border-bottom:0}
+@media(max-width:760px){
+  .personal-room.chat-shell:not(.rail-folded) {--rail-width:40px}
+  .personal-room:not(.rail-folded) .personal-rail {position:absolute;inset:0 auto 0 0;z-index:3;width:min(270px,85%);box-shadow:5px 0 16px #1529111a}
+}
+.personal-room .personal-role-help {max-width:30ch;line-height:1.5;color:var(--quiet)}
+
+.personal-room .personal-rail,.personal-room .chat-body,.personal-room .chat-top,.personal-room .room-input,.personal-room .room-thread {background:#fff}
+.personal-room .room-input>textarea {min-height:65px;max-height:min(180px,25dvh);height:65px}
+.personal-room .user-turn,.room-typing .typing-dots {background:#f4f4f4}
+.personal-room .room-byline i {background:repeating-linear-gradient(135deg,#454545 0 3px,transparent 3px 5px)}
+.personal-room .room-input .room-send:not(:disabled) {background:#242424}
+.personal-room .room-input:has(>textarea:focus) {outline-color:#686868}
+#personal-history-list a:hover,#personal-history-list [aria-current=page] {background:#f0f0f0}
+.screen-chat .screen-chat-status:empty {display:block;height:0;margin:0;padding:0}
+@media(max-height:500px){
+ .personal-room .room-input>textarea,.screen-chat .screen-chat-compose textarea {min-height:36px}
+}
+
+.live-catalog .agent-detail-dialog{width:min(510px,calc(100vw - 24px));max-height:90dvh;overflow:auto;color:#242622}
+.agent-detail-dialog h3{margin:18px 0 7px;font-size:15px}
+.agent-permission-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #dce1d6}
+.agent-permission-row p,.agent-detail-dialog .agent-permission-status{margin:3px 0 0;font-size:13px;overflow-wrap:anywhere}
+.agent-permission-row strong{font-size:14px}
+.agent-permission-row>span{font-size:12px;color:#636d60}
+.live-catalog .agent-permission-switch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;min-width:68px;white-space:nowrap;font-size:13px}
+.agent-permission-switch:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.live-catalog .agent-permission-switch[aria-checked=true]{background:#e5eddf;border-color:#b7c8ad;color:#36552e}
+.agent-detail-dialog .agent-role-details{border-top:1px solid #dce1d6;margin-top:16px;padding-top:10px}
+.agent-role-details summary{cursor:pointer}
+
+.live-catalog .catalog-operational{display:contents}

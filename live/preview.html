@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로젝트 미리보기</title><link rel="stylesheet" href="/project-views.css"><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:#272b26}
+main>.ops-toolbar,main>p,.preview-stage~p{margin:8px 12px}.ops-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;padding:4px 9px}main>section>iframe{height:calc(100dvh - 86px)}p:empty{display:none}
+</style></head><body><main id="preview" aria-label="프로젝트 미리보기"></main><script src="/dev_services.js"></script><script src="/project_preview.js"></script>
+<script>
+function el(tag,text,parent){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;parent?.append(node);return node}
+function btn(parent,text,click){const node=el('button',text,parent);node.type='button';node.onclick=click;return node}
+async function api(path,body){
+  const response=await fetch(path,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();if(!response.ok)throw Error(data.error || '미리보기를 열 수 없습니다.');return data;
+}
+(async()=>{
+  const params=new URLSearchParams(location.search),host=params.get('host'),name=params.get('project');
+  if(!['mac','group','mini'].includes(host)||!name||/[\/\\]/.test(name)||name==='..'||name==='.')throw Error('프로젝트 주소를 확인하세요.');
+  const key=encodeURIComponent(name),group=host==='group';
+  const base=group?'/api/project-groups/'+key+'/workspace/':'/api/projects/'+host+'/'+key+'/';
+  const endpoint=host==='mini'?null:'/api/project-preview/'+host+'/'+key;
+  document.title=name+' · 미리보기';
+  const preferences=await api('/api/project-views/'+(group?'mac':host)+'/'+key);
+  const dev=host==='mini'?null:{endpoint:'/api/dev-services/'+host+'/'+key,services:preferences.devServices||[]};
+  await renderWorkspacePreview(base,document.querySelector('main'),{endpoint,url:preferences.previewUrl,dev});
+})().catch(error=>{document.querySelector('main').textContent=error.message});
+</script></body></html>

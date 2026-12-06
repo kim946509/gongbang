@@ -1,0 +1,69 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>공방</title><link rel="stylesheet" href="/ui-components.css"><link rel="stylesheet" href="/style.css"><style>
+#app{overflow:auto} .panel{margin:12px 0;padding:18px} .panel h2{margin:0 0 12px} .panel button,form button{margin:3px} .workspace{display:grid;grid-template-columns:minmax(150px,22%) 1fr;gap:14px;height:65vh}.workspace section{min-width:0;overflow:auto}.workspace textarea{width:100%;height:48vh;font:14px/1.55 monospace}.workspace nav button,.chatlinks button{display:block;margin:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#err{color:#9b3529;white-space:pre-wrap}textarea,input,select{padding:8px;max-width:100%}#messages{overflow:auto;height:44vh}.actions{justify-content:flex-start} @media(max-width:700px){.workspace{grid-template-columns:1fr;height:auto}.workspace nav{max-height:20vh;overflow:auto}}
+.desk-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,26%);gap:12px}.desk-columns>.panel{height:65vh;overflow:auto;min-width:0;width:100%}.assistant-chat{display:flex;flex-direction:column;gap:7px}.transcript{flex:1;overflow:auto}.transcript p{white-space:pre-wrap;margin:3px 0 12px}.assistant-chat textarea{height:75px}.workspace section{margin:0;padding:8px}header{justify-content:flex-start;gap:8px}#err{margin:0 4% 20px}@media(max-width:900px){.desk-columns{display:block}.desk-columns>.assistant-chat{height:360px}}@media(max-width:600px){body>aside{width:90px;padding:14px 3px}body>main{margin-left:90px}aside a{padding:8px 4px;font-size:12px}}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.studio-grid .art{background:repeating-radial-gradient(ellipse at right bottom,#354637 0 12px,#687565 13px,#354637 14px);color:#e7efce;height:140px}.studio-grid .art strong{font-size:30px}.project-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.project-tabs a{padding:6px 10px;border:1px solid #d9dcd3;border-radius:8px}.project-tabs a.active{background:#293026;color:white}.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.overview-grid .panel{width:100%}.overview-grid strong{font-size:32px;color:#3a5134}
+
+.ops-toolbar,.ops-links,.ops-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ops-toolbar{padding:14px 0 20px}.ops-toolbar input{margin-right:auto;width:min(100%,330px)}
+.ops-dialog{width:min(520px,calc(100vw - 30px));max-height:90vh;overflow:auto;border:1px solid #c4ccbe;border-radius:14px;background:#fbfbf9;color:#242622;padding:clamp(18px,4vw,30px)}
+.ops-dialog::backdrop{background:rgb(24 36 29 / 40%)}
+.ops-dialog form,.ops-management{display:grid;gap:12px}.ops-dialog :is(h2,p){margin:0}
+.ops-dialog .ops-position{font-size:13px;color:#526154;font-variant-numeric:tabular-nums}
+.ops-dialog fieldset{border:0;margin:0;padding:0;min-width:0}
+.ops-dialog fieldset:not([hidden]){display:grid;gap:12px}.ops-dialog [hidden]{display:none}
+.ops-dialog label,.ops-management label{display:grid;gap:4px;font-weight:600}
+.ops-dialog input,.ops-dialog select,.ops-dialog textarea,.ops-management textarea{width:100%;font-weight:400}
+.ops-dialog small{color:#536054}.ops-dialog .actions{justify-content:flex-end;flex-wrap:wrap}
+.ops-management{margin-bottom:20px}.ops-management :is(h3,p,ol,ul){margin:0}
+.ops-management .ops-phase{font-size:16px;font-weight:650;color:#35553f}
+.ops-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));margin:0;gap:0 16px}
+.ops-facts>div{padding:8px 0;border-top:1px solid #d7ded4;min-width:0}.ops-facts dt{font-size:12px;color:#526154}.ops-facts dd{margin:2px 0 0;overflow-wrap:anywhere}
+.ops-links a,.ops-management li a{color:#305b3b;text-decoration:underline;text-underline-offset:3px}.ops-management li a{margin-left:6px}
+.ops-management pre{max-height:34vh;overflow:auto}.ops-actions button{margin:0}
+@media(max-width:600px){.ops-toolbar input{width:100%}.studio-grid{grid-template-columns:minmax(0,1fr)}}
+
+.ops-project-list{list-style:none;padding:0}.ops-project-list li{display:grid;gap:3px;padding:9px 0;border-bottom:1px solid #dce1d8}.ops-project-list small{color:#536054}
+.workspace .file-tabs{display:flex;flex-wrap:wrap;gap:4px}.file-tabs [aria-pressed=true],.ops-toolbar [aria-pressed=true]{background:#334237;color:white}
+.workspace .cm-editor{height:44vh;font:13px/1.6 ui-monospace,monospace;border:1px solid #d5dcd2;background:white}.workspace .cm-scroller{overflow:auto}
+.preview-stage{width:100%;height:auto;min-height:0;overflow:hidden;background:#e8ece5}
+
+.desk-columns>.screen-chat{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:8px;padding:0;overflow:hidden;background:#fbfcf9;border:1px solid #d3dbcf;min-height:320px}
+.screen-chat-head{padding:14px 15px 0}.panel .screen-chat-head h2{font-size:1.05rem;line-height:1.25;margin:0 0 3px}
+.screen-chat-head small,.screen-chat-turn small{overflow-wrap:anywhere;color:#526251;font-size:.76rem}
+.screen-chat-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;padding:0 12px 7px;border-bottom:1px solid #dce2d8;position:relative}
+.screen-chat-tools summary,.screen-chat-tools>button{cursor:pointer;font-size:.8rem;border-radius:7px;padding:4px 7px;margin:0;font-weight:500;line-height:1.5;min-height:29px}
+.screen-chat-tools summary:focus-visible,.screen-chat button:focus-visible{outline:2px solid #426e50;outline-offset:2px}
+.screen-chat-tools summary[aria-disabled=true]{cursor:wait}
+.screen-chat-history{position:absolute;top:100%;left:8px;right:8px;z-index:2;max-height:22vh;overflow:auto;display:grid;background:white;border:1px solid #cbd5c9;border-radius:8px;padding:5px;box-shadow:0 4px 14px #2737211a}
+.screen-chat-history>button{text-align:left;background:none;border:0;overflow-wrap:anywhere}
+.screen-chat-history [aria-current=true]{background:#edf2e9;font-weight:600}
+.screen-chat-history p,.screen-chat-empty{color:#65705f;font-size:.83rem}
+.screen-chat-thread{overflow:auto;min-height:0;padding:0 12px;scrollbar-gutter:stable}
+.screen-chat-empty{text-align:center;margin:20px 0}
+.screen-chat-turn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:5px 0}
+.screen-chat-turn.from-user{align-items:flex-end}
+.screen-chat-bubble{max-width:94%;min-width:0;padding:8px 10px;background:white;border:1px solid #dbe2d6;border-radius:2px 10px 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.5}
+.from-user .screen-chat-bubble{background:#e5eedf;border-color:#d2e0c8;border-radius:10px 2px 10px 10px}
+.screen-chat-bubble a{text-decoration:underline;color:#31553c}
+.screen-chat-status{color:#526251;font-size:.8rem;line-height:1.3;padding:0 14px;margin:0}
+.screen-chat-compose{display:block;margin:0 10px 10px;padding:6px;border:1px solid #aebfa8;border-radius:10px;background:white}
+.screen-chat-compose:has(>textarea:focus){outline:2px solid var(--agent-link,#48715a);outline-offset:-2px}
+.screen-chat-compose textarea{display:block;width:100%;min-height:42px;height:52px;max-height:15vh;resize:vertical;border:0;outline:0;background:transparent;box-shadow:none;padding:5px;font:inherit;font-size:.9rem}
+.screen-chat-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+.screen-chat-footer label{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;color:#43513e}
+.screen-chat-footer input{width:auto;margin:0}.screen-chat-footer button{margin:0;padding:5px 9px;font-size:.8rem}
+@media(max-width:900px){.desk-columns>.screen-chat{height:clamp(370px,67dvh,650px)}}
+</style><link rel="stylesheet" href="/studio-ui.css"><link rel="stylesheet" href="/browser-panel.css"><link rel="stylesheet" href="/design-layout.css"><link rel="stylesheet" href="/project-views.css"><link rel="stylesheet" href="/project-graphs.css"><link rel="stylesheet" href="/project-groups.css"><link rel="stylesheet" href="/catalog-room.css"><link rel="stylesheet" href="/source-ide.css"><link rel="stylesheet" href="/manager-office.css"><link rel="stylesheet" href="/manager-room.css"><link rel="stylesheet" href="/chat-composer.css"></head>
+<body><aside id="studio-nav" aria-label="공방 탐색">
+<div class="nav-brand"><a class="brand" href="#overview"><i aria-hidden="true"></i>공방</a><button type="button" class="icon-button mobile-only" id="nav-close" aria-label="메뉴 닫기"><svg class="ui-icon" aria-hidden="true"><use href="/studio-icons.svg#x"></use></svg></button></div>
+<nav class="nav-scroll" aria-label="주요 메뉴"><small>워크스페이스</small><a data-nav="overview" href="#overview"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/></svg><span>개요</span></a>
+<a data-nav="chat" href="#chat"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3z"/><path d="M7 8h9M7 12h6"/></svg><span>개인 작업실</span></a>
+<a data-nav="manager" href="#manager"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V7l7-4 7 4v13M10 20v-5h4v5M8 9h1m6 0h1m-8 3h1m6 0h1"/></svg><span>공방 본부</span></a>
+<a data-nav="projects" href="#projects"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h6l3 3h9v11H3z"/><path d="M3 10h18"/></svg><span>프로젝트</span></a>
+<a data-nav="hosts" href="#hosts"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2m-2 11h2"/></svg><span>호스트</span></a>
+<a data-nav="tools" href="#tools"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 3 3 4-4a6 6 0 0 1-7 8L6 20a2 2 0 0 1-3-3l8-7a6 6 0 0 1 2-5z"/></svg><span>도구</span></a>
+<a data-nav="agents" href="#agents"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4m-5 6h2m6 0h2m-7 4h4"/></svg><span>에이전트</span></a>
+<section class="nav-recent" aria-labelledby="recent-menu-heading" hidden><small id="recent-menu-heading">최근 메뉴</small><div id="recent-menu-links"></div></section>
+</nav><footer><a href="#settings" data-nav="settings" class="account-nav"><b data-initials>공방</b><span><strong id="account-name">공방</strong><br>개인 설정</span><svg class="ui-icon" aria-hidden="true"><use href="/studio-icons.svg#settings-2"></use></svg></a></footer></aside>
+<dialog id="nav-drawer" aria-label="공방 메뉴"></dialog>
+<main><header class="studio-header"><button id="nav-open" class="icon-button" aria-label="메뉴 열기" aria-controls="nav-drawer"><svg class="ui-icon" aria-hidden="true"><use href="/studio-icons.svg#panel-left"></use></svg></button><span class="crumb-parent">Workspace</span><span aria-hidden="true">/</span><strong id="crumb"></strong><div id="page-actions"></div><a class="avatar" href="#settings" data-initials aria-label="개인 설정">공방</a></header><section id="app"></section><p role="alert" id="err"></p></main><script src="/runtime_live.js"></script><script src="/catalog_live.js"></script><script src="/terminal_live.js"></script><script src="/project_groups.js"></script><script src="/project_ops.js"></script><script src="/monitoring.js"></script><script src="/source_editor.js"></script><script src="/project_views.js"></script><script src="/dev_services.js"></script><script src="/project_preview.js"></script><script src="/cytoscape.js"></script><script src="/project_graphs.js"></script><script src="/insights_view.js"></script><script src="/environments.js"></script><script src="/discovery.js"></script><script src="/folder_import.js"></script><script src="/tool_assistant.js"></script><script src="/reply_markdown.js"></script><script src="/chat_composer.js"></script><script src="/browser_panel.js"></script><script src="/personal_live.js"></script><script src="/manager_board.js"></script><script src="/manager_office.js"></script><script src="/manager_room.js"></script><script src="/studio.js"></script></body></html>

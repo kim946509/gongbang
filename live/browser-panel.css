@@ -1,0 +1,21 @@
+.room-browser {display:block;flex:0 1 auto;min-height:0;max-height:55dvh;overflow:auto;overscroll-behavior:contain;margin:0;padding:10px 14px;background:#f7f8f4;color:#242824;border-block:1px solid #dce2d6;box-sizing:border-box;font:14px/1.35 -apple-system,BlinkMacSystemFont,sans-serif}
+.room-browser,.room-browser * {box-sizing:border-box}
+.room-browser [hidden],.room-browser[hidden]{display:none!important}
+.room-browser :is(.rb-head,.rb-address,.rb-controls,.rb-text,.rb-media,.rb-keys){display:flex;flex-wrap:wrap;align-items:end;gap:5px 8px;margin:0 0 6px}
+.room-browser .rb-head {align-items:center}.rb-head strong{margin-right:auto}.rb-origin {display:block;margin:4px 0;word-break:break-all}
+.room-browser p{margin:4px 0;font-size:13px}.room-browser p:empty{display:none}
+.room-browser button {padding:5px 8px;border:1px solid #b9c1b8;border-radius:6px;background:#fff;color:#243325;font:inherit;margin:0;cursor:pointer}
+.room-browser label {display:grid;gap:2px;min-width:0;flex:1 1 130px;font-size:12px;color:inherit}
+.room-browser input {width:100%;min-width:0;padding:5px;border:1px solid #abb6aa;border-radius:4px;background:#fff;color:#1c231e;font:inherit}
+.room-browser .rb-surface{background:#252822;overflow:hidden;margin:4px 0 8px;text-align:center;line-height:0;touch-action:pan-y}
+.room-browser .rb-surface[aria-disabled=false]{touch-action:none;cursor:crosshair}
+.room-browser .rb-surface img {display:inline-block;width:auto;max-width:100%;height:auto;max-height:32dvh;user-select:none;-webkit-user-drag:none}
+.room-browser .rb-owner-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 12px}
+.room-browser button:disabled {opacity:.55}.room-browser :focus-visible {outline:2px solid #47704a;outline-offset:1px}
+@media(max-width:640px){.room-browser input{font-size:16px}.room-browser{padding:8px;max-height:52dvh}.room-browser button{min-height:34px}}
+.room-browser-slot:not(:has(>.room-browser:not([hidden]))){display:none}
+.room-browser-slot {min-height:0;min-width:0;overflow:auto}
+.studio-view .desk-columns .screen-chat:has(>.room-browser-slot>.room-browser:not([hidden])){grid-template-rows:auto auto minmax(0,1.4fr) minmax(0,1fr) auto auto}
+.room-browser-slot>.room-browser {min-width:0;max-width:none;width:100%}
+.chat-body:has(.room-browser:not([hidden]))>.room-browser-slot{flex:0 1 auto;max-height:52dvh}
+.manager-chat>.room-browser-slot{flex:0 1 auto;max-height:45dvh}

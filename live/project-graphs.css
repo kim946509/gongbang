@@ -1,0 +1,19 @@
+.project-graph {display:grid; min-width:0; gap:12px; color:#252b26}
+.project-graph [hidden] {display:none!important}
+.pg-heading h2,.pg-editor h3,.pg-detail h3 {margin:0}
+.pg-heading p,.pg-detail p,.pg-status {margin:4px 0;overflow-wrap:anywhere}
+.pg-heading p:empty,.pg-status:empty {display:none}
+.pg-tools,.pg-buttons,.pg-form {display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.pg-tools label,.pg-form label {display:grid;gap:4px;font-size:12px;min-width:0;max-width:100%}
+.pg-tools select,.pg-form select,.pg-tools input,.pg-form input {width:100%;min-width:0;max-width:21rem}
+.pg-canvas {width:100%;height:clamp(300px,48vh,550px);position:relative;border:1px solid #cdd6cd;border-radius:8px;background:#f7f9f5;overflow:hidden;box-sizing:border-box}
+.pg-detail,.pg-list,.pg-editor {padding:12px;border:1px solid #d8ddd5;border-radius:8px;min-width:0}
+.pg-detail ul,.pg-list ul {margin:8px 0 0;padding-inline-start:20px}
+.pg-detail li,.pg-list li {overflow-wrap:anywhere}
+.pg-detail li>* {margin-inline-end:6px}
+.pg-detail li button,.pg-list li button {border:0;text-align:start;color:#315e48;background:transparent;text-decoration:underline;padding:3px}
+.pg-list>div {max-height:22rem;overflow:auto}
+.pg-form {padding-block:8px}
+.pg-form+.pg-form {border-top:1px solid #e1e4dd;margin-top:4px}
+.pg-tools select:focus-visible,.pg-form :focus-visible,.pg-list :focus-visible,.pg-detail :focus-visible {outline:2px solid #387154;outline-offset:2px}
+@media(max-width:650px){.pg-tools label,.pg-form label{flex:1 1 9rem}.pg-tools label:has(select),.pg-form label:has(select){max-width:100%}.pg-canvas{height:340px}.pg-form button,.pg-tools button{min-height:38px}}

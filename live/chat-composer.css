@@ -1,0 +1,18 @@
+.chat-composer-tools,.chat-composer-chips,.chat-message-extras{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.chat-composer-tools{margin-right:auto;flex:none}
+.chat-composer-tools button,.chat-composer-chips button{min-width:28px;min-height:28px;padding:2px 5px;border:0;border-radius:5px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.chat-composer-tray:empty,.chat-composer-tray[hidden],.chat-mention-popup[hidden]{display:none!important}
+.chat-composer-tray{padding:3px;min-width:0}.chat-composer-tray small:not(:empty){display:block;font-size:.78rem}
+.chat-message-extras{margin-top:4px}
+.chat-mention,.chat-file{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;max-width:100%;overflow-wrap:anywhere;border-radius:6px;background:#e9f1ed;color:#254332;font-size:12px}
+.chat-file{background:#eceff2;color:#283846}.chat-file>span{min-width:0}
+.chat-file img{max-width:68px;max-height:45px;border-radius:3px;object-fit:contain}
+.chat-composer-chips button{min-width:23px;min-height:23px}.chat-message-extras img{max-width:min(180px,50vw);max-height:110px}
+:has(>.chat-mention-popup){position:relative}
+.chat-mention-popup{position:absolute;z-index:20;inset:auto auto 100% 0;display:grid;gap:4px;width:min(310px,100%);max-height:33dvh;padding:8px;color:#222;background:white;border:1px solid #aab6ad;border-radius:9px;box-shadow:0 4px 16px #0002}
+.chat-mention-popup>div{overflow-y:auto;min-height:0}.chat-mention-popup input{width:100%}.chat-mention-popup button{display:block;width:100%;text-align:start;font:inherit;font-size:13px;padding:4px 6px;background:white;color:#202922;border:0;border-radius:4px}
+.chat-mention-popup button.highlighted,.chat-mention-popup button:hover{background:#e7eee8}
+.chat-mention-popup small:empty{display:none}
+@media(max-width:760px){.chat-composer-tools button{min-width:36px;min-height:34px}.chat-mention-popup input{font-size:16px}}
+.chat-file-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.developer-compose-tools{display:flex;align-items:center;gap:8px}
