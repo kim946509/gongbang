@@ -30,3 +30,7 @@ Tailscale에서 로컬 전용 모드로 돌아가면 이전 Serve 설정은 별�
 설치가 중단되면 `python3 -B live/setup_config.py check`로 개인 파일의 문법과 권한을 확인한다. 앱 빌드 단계의 오류는 Apple Command Line Tools 선택과 서명 인증서를, 선택 기능의 오류는 해당 실행 파일과 로그인 상태를 확인한다. 접속 후에는 등록한 프로젝트 파일 한 개를 열어 읽기 권한을 확인한다. 브라우저 터미널의 일회용 코드와 세션 만료는 [작업 화면](workbench.md)에서 설명한다.
 
 구현은 [설정 검사](../live/setup_config.py), [설치기](../live/install.py), [Mac 앱](../live/workspace_host.m), [서버](../live/server.py)에 있다. [게이트웨이 테스트](../tests/test_gateway_mvp.py) · [폴더 권한 테스트](../tests/test_folder_consent.py) · [보안 운영 기준](../SECURITY.md)
+
+## 로그인 링크를 두 번 열면
+
+브라우저 탭 두 개가 같은 티켓을 거의 동시에 제출할 수 있다. 로컬 인증 처리기 `redeem`은 SQLite에서 `BEGIN IMMEDIATE`로 쓰기 트랜잭션을 시작한 뒤 유효한 티켓 한 건을 삭제한다. 삭제에 성공한 요청만 세션을 생성하고 두 변경을 함께 확정한다. 따라서 두 번째 탭은 이미 사용한 링크로 세션을 추가 발급받을 수 없다. 테스트는 같은 티켓을 동시에 전송해 HTTP 200과 403이 하나씩 돌아오는지 확인한다. [티켓 교환 구현](../live/local_ingress.py) · [로컬 로그인 테스트](../tests/test_local_ingress.py)

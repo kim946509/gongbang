@@ -18,3 +18,7 @@ Mac 개발 작업 사본에서 **테스트 실행**, 서비스 시작·중지, *
 **기술 경로.** `/api/operations/{name}`은 관리 상태를, 하위 `local-test`, `local-run`, `local-stop`, `local-probe`, `push`, `pr`, `status`, `probe`는 각각 등록된 대상의 작업을 처리한다. `/api/runtime/{host}/{name}`과 `/api/automation/{host}/{name}`은 해당 경로를 사용하는 기존 프로젝트의 런타임·자동화 정책을 담당한다. Git·GitHub CLI·Docker·GitHub Actions가 각 작업을 실행하며 공방이 준비 단계, 권한, 입력, 결과와 재시도를 관리한다. [관리형 프로젝트](../live/project_ops.py) · [템플릿과 로컬 테스트](../live/project_templates.py) · [환경 규칙](../live/deployment_rules.py) · [호스트 배포 수신](../live/delivery_host.py)
 
 [배포 경로 테스트](../tests/test_delivery.py) · [환경 규칙](../tests/test_deployment_rules.py) · [Redis 선택](../tests/test_project_cache.py) · [개발 역할과 변경 검사](../tests/test_project_development.py)
+
+## 배포 실패를 어떻게 기록하나
+
+서비스가 커밋 A를 실행하고 있을 때 커밋 B의 배포가 실패할 수 있다. 호스트 처리기 `process`는 이 경우 배포 상태를 `failed`로 기록하면서 현재 서비스의 커밋과 컨테이너 이름을 보존한다. 운영자는 마지막 시도가 실패했다는 점과 어느 버전이 서비스 중인지 함께 확인할 수 있다. 단위 테스트는 배포 함수에서 오류를 발생시킨 후 상태 파일을 다시 읽어 세 값을 검사한다. 실제 컨테이너 전환은 같은 파일의 선택적 Docker 통합 테스트에서 별도로 다룬다. [호스트 처리기](../live/delivery_host.py) · [배포 테스트](../tests/test_delivery.py)
